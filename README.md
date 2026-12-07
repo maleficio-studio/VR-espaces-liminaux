@@ -132,6 +132,8 @@ export default defineConfig({
 });
 ```
 
+Pour un domaine personnalisé qui sert le site à la racine, utilisez plutôt `base: "/"` et ajoutez le domaine dans `public/CNAME`.
+
 Créez `.github/workflows/deploy.yml` :
 
 ```yaml
