@@ -10,40 +10,13 @@
 
 <body>
   <!-- La scène reçoit un fond sombre et un brouillard qui masque progressivement l'horizon. -->
-  <a-scene background="color: #17121c" fog="type: exponential; color: #17121c; density: 0.15">
-    <!-- Grand plan horizontal servant de sol. -->
-    <a-plane position="0 0 -15" rotation="-90 0 0" width="60" height="60"
-      material="color: #322b38; roughness: 0.9"></a-plane>
-
-    <!-- Cube principal posé au sol, suivi de quelques cubes pour donner de la profondeur. -->
-    <a-box position="0 0.5 -4" width="1" height="1" depth="1" material="color: #62003a; roughness: 0.65"></a-box>
-    <a-box position="-1.5 0.5 -7" color="#383044"></a-box>
-    <a-box position="1.5 0.5 -9" color="#443044"></a-box>
-    <a-box position="0 0.5 -13" color="#383044"></a-box>
-
-    <!-- Longues parois qui forment les côtés du couloir. -->
-    <a-box position="-2.8 1.8 -10" width="0.2" height="3.6" depth="22" color="#3b3340"></a-box>
-    <a-box position="2.8 1.8 -10" width="0.2" height="3.6" depth="22" color="#3b3340"></a-box>
-
-    <!-- Deux cadres successifs donnent une perspective au couloir. -->
-    <a-box position="-2.4 1.5 -6" width="0.18" height="3" depth="0.18" color="#514050"></a-box>
-    <a-box position="2.4 1.5 -6" width="0.18" height="3" depth="0.18" color="#514050"></a-box>
-    <a-box position="0 3 -6" width="4.9" height="0.18" depth="0.18" color="#514050"></a-box>
-    <a-box position="-2.4 1.5 -12" width="0.18" height="3" depth="0.18" color="#514050"></a-box>
-    <a-box position="2.4 1.5 -12" width="0.18" height="3" depth="0.18" color="#514050"></a-box>
-    <a-box position="0 3 -12" width="4.9" height="0.18" depth="0.18" color="#514050"></a-box>
-
-    <!-- Bande lumineuse avec un matériau flat, qui ne dépend pas des lumières de la scène. -->
-    <a-box position="0 3.25 -6" width="2.6" height="0.06" depth="0.08" material="shader: flat; color: #dff1ff"></a-box>
-
-    <!-- Même couleur et même forme pour comparer : standard réagit à la lumière, flat non. -->
-    <a-sphere position="-0.5 1.25 -2" radius="0.2"
-      material="shader: standard; color: #dff1ff; roughness: 0.35"></a-sphere>
-    <a-sphere position="0.5 1.25 -2" radius="0.2" material="shader: flat; color: #dff1ff"></a-sphere>
+  <a-scene background="color: #17121c">
 
     <a-assets timeout="10000">
-      <a-asset-item id="plant-glb" src="models/bed.glb"></a-asset-item>
+      <a-asset-item id="lampe-glb" src="models/Lampe.glb"></a-asset-item>
     </a-assets>
+
+    <a-entity gltf-model="#lampe-glb" position="0 0 -4" scale="3 3 3"></a-entity>
 
     <!-- Éclairage ambiant faible et mauve pour teinter toute la scène. -->
     <a-light type="ambient" color="#ffffff" intensity="0.8"></a-light>
