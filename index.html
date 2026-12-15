@@ -28,48 +28,45 @@
       <a-asset-item id="stylo" src="models/Stylo.glb"></a-asset-item>
       <a-asset-item id="boite" src="models/Boite_Stylo.glb"></a-asset-item>
       <a-asset-item id="ecran-prof" src="models/Écran_Prof.glb"></a-asset-item>
+      <a-asset-item id="ecran-prof-allumer" src="models/Écran_Prof_Allumer.glb"></a-asset-item>
       <a-asset-item id="ecran-etudiant" src="models/Écran_Étudiants.glb"></a-asset-item>
     </a-assets>
 
     <!-- Salle -->
-    <a-plane id="sol" position="0 0 0" rotation="-90 0 0" width="30" height="16" color="#46506e"
+    <a-plane id="sol" position="0 0 0" rotation="-90 0 0" width="30" height="16" color="#ffAAAA"
       roughness="1"></a-plane>
-    <a-plane position="0 4.8 -7.8" width="30" height="9.6" color="#6b656d"></a-plane>
+    <a-plane position="0 4.8 -7.8" width="30" height="9.6" color="#ff6666"></a-plane>
 
     <!-- Estrade du professeur et deux marches d'accès -->
-    <a-box position="0 0.14 -6.26" width="9.4" height="0.28" depth="4" color="#51474a" roughness="1"></a-box>
-    <a-box position="2 0.07 -3.97" width="1.5" height="0.14" depth="0.54" color="#74645a" roughness="1"></a-box>
-    <a-box position="-2 0.07 -3.97" width="1.5" height="0.14" depth="0.54" color="#74645a" roughness="1"></a-box>
+    <a-box position="0 0.14 -6.26" width="9.4" height="0.28" depth="4" color="#AA3030" roughness="1"></a-box>
+    <a-box position="2 0.07 -3.97" width="1.5" height="0.14" depth="0.54" color="#CC3030" roughness="1"></a-box>
+    <a-box position="-2 0.07 -3.97" width="1.5" height="0.14" depth="0.54" color="#CC3030" roughness="1"></a-box>
 
 
     <!-- Tableau et consoles du professeur -->
-    <a-box position="0 3.15 -7.68" width="7.8" height="3.25" depth="0.08" color="#99918a" roughness="1"></a-box>
-    <a-box position="-3.9 3.15 -7.55" width="0.12" height="3.5" depth="0.12" color="#b9c0bd"></a-box>
-    <a-box position="3.9 3.15 -7.55" width="0.12" height="3.5" depth="0.12" color="#b9c0bd"></a-box>
+    <a-box position="0 3.15 -7.68" width="7.8" height="3.25" depth="0.08" color="#ffAAAA" roughness="1"></a-box>
+    <a-box position="-3.9 3.15 -7.55" width="0.12" height="3.5" depth="0.12" color="#ff8080"></a-box>
+    <a-box position="3.9 3.15 -7.55" width="0.12" height="3.5" depth="0.12" color="#ff8080"></a-box>
 
 
     <!-- Bureau du professeur -->
-    <a-entity gltf-model="#bureau" couleur-modele="color: #a8794e; roughness: 0.82" position="0 0.28 -5.85"
-      rotation="0 180 0" scale="1.18 1 1.15"></a-entity>
+    <a-entity gltf-model="#bureau" position="0 0.28 -5.85" rotation="0 180 0" scale="1.18 1 1.15"></a-entity>
     <a-entity gltf-model="#ecran-prof" position="-1 1.2 -5.7" rotation="0 160 0" scale="1 1 1"
       sound="src: #son-ordinateur; autoplay: true; loop: true; volume: 0.22; refDistance: 1.5; rolloffFactor: 1.5"></a-entity>
-    <a-entity gltf-model="#ecran-prof" position="0 1.2 -5.6" rotation="0 180 0" scale="1 1 1"
+    <a-entity gltf-model="#ecran-prof-allumer" position="0 1.2 -5.6" rotation="0 180 0" scale="1 1 1"
       sound="src: #son-ordinateur; autoplay: true; loop: true; volume: 0.22; refDistance: 1.5; rolloffFactor: 1.5"></a-entity>
     <a-entity gltf-model="#ecran-prof" position="1 1.2 -5.7" rotation="0 200 0" scale="1 1 1"
       sound="src: #son-ordinateur; autoplay: true; loop: true; volume: 0.22; refDistance: 1.5; rolloffFactor: 1.5"></a-entity>
-    <a-sphere id="objet-declencheur" position="0 1.55 -6.05" radius="0.13"
-      material="color: #f2754a; emissive: #f2754a; emissiveIntensity: 0.8; roughness: 0.35"
-      regard-transforme-salle></a-sphere>
+    <a-box id="objet-declencheur" position="0 1.5 -5.63" width="0.6" height="0.35" depth="0.01"
+      material="color: #ff0000; emissive: #ff0000; emissiveIntensity: 0.8; roughness: 0.35; opacity: 0; transparent: true"
+      regard-transforme-salle></a-box>
     <a-entity gltf-model="#clavier-model" position="-0.08 1.21 -6.05" rotation="0 180 0" scale="1 1 1"></a-entity>
     <a-entity gltf-model="#souris-model" position="-0.68 1.2 -6.05" rotation="0 180 0" scale="1 1 1"></a-entity>
-    <a-entity gltf-model="#chaise" couleur-modele="color: #393d43; roughness: 0.86" position="0 0.28 -6.6"
-      rotation="0 180 0" scale="1 1 1"></a-entity>
+    <a-entity gltf-model="#chaise" position="0 0.28 -6.6" rotation="0 180 0" scale="1 1 1"></a-entity>
 
     <!-- Rangées d'étudiants -->
-    <a-mixin id="bureau-eleve" gltf-model="#bureau" couleur-modele="color: #a8794e; roughness: 0.82"
-      scale="1 1 1"></a-mixin>
-    <a-mixin id="chaise-eleve" gltf-model="#chaise" couleur-modele="color: #393d43; roughness: 0.86" scale="1 1 1"
-      rotation="0 0 0"></a-mixin>
+    <a-mixin id="bureau-eleve" gltf-model="#bureau" scale="1 1 1"></a-mixin>
+    <a-mixin id="chaise-eleve" gltf-model="#chaise" scale="1 1 1" rotation="0 0 0"></a-mixin>
     <a-mixin id="lampe-eleve" gltf-model="#lampe" scale="1 1 1" rotation="0 240 0"></a-mixin>
     <a-mixin id="ecran-eleve" gltf-model="#ecran-etudiant" scale="1 1 1"
       sound="src: #son-ordinateur; autoplay: true; loop: true; volume: 0.22; refDistance: 1.5; rolloffFactor: 1.5"></a-mixin>
@@ -243,14 +240,120 @@
       <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
     </a-entity>
 
+    <!-- Rangées supplémentaires au fond et sur les côtés -->
++    <a-entity class="groupe-eleve" position="-8 0 6.1">
+      <a-entity mixin="bureau-eleve"></a-entity>
+      <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
+      <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
+      <a-entity mixin="ecran-eleve" position="0 0.9 -0.12"></a-entity>
+      <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
+      <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
+    </a-entity>
+    <a-entity class="groupe-eleve" position="-4 0 6.1">
+      <a-entity mixin="bureau-eleve"></a-entity>
+      <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
+      <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
+      <a-entity mixin="ecran-eleve" position="0 0.9 -0.12"></a-entity>
+      <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
+      <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
+    </a-entity>
+    <a-entity class="groupe-eleve" position="0 0 6.1">
+      <a-entity mixin="bureau-eleve"></a-entity>
+      <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
+      <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
+      <a-entity mixin="ecran-eleve" position="0 0.9 -0.12"></a-entity>
+      <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
+      <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
+    </a-entity>
+    <a-entity class="groupe-eleve" position="4 0 6.1">
+      <a-entity mixin="bureau-eleve"></a-entity>
+      <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
+      <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
+      <a-entity mixin="ecran-eleve" position="0 0.9 -0.12"></a-entity>
+      <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
+      <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
+    </a-entity>
+    <a-entity class="groupe-eleve" position="8 0 6.1">
+      <a-entity mixin="bureau-eleve"></a-entity>
+      <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
+      <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
+      <a-entity mixin="ecran-eleve" position="0 0.9 -0.12"></a-entity>
+      <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
+      <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
+    </a-entity>
+    <a-entity class="groupe-eleve" position="-12 0 3.8">
+      <a-entity mixin="bureau-eleve"></a-entity>
+      <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
+      <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
+      <a-entity mixin="ecran-eleve" position="0 0.9 -0.12"></a-entity>
+      <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
+      <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
+    </a-entity>
+    <a-entity class="groupe-eleve" position="-12 0 1.25">
+      <a-entity mixin="bureau-eleve"></a-entity>
+      <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
+      <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
+      <a-entity mixin="ecran-eleve" position="0 0.9 -0.12"></a-entity>
+      <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
+      <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
+    </a-entity>
+    <a-entity class="groupe-eleve" position="-12 0 -1.3">
+      <a-entity mixin="bureau-eleve"></a-entity>
+      <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
+      <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
+      <a-entity mixin="ecran-eleve" position="0 0.9 -0.12"></a-entity>
+      <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
+      <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
+    </a-entity>
+    <a-entity class="groupe-eleve" position="-12 0 -3.85">
+      <a-entity mixin="bureau-eleve"></a-entity>
+      <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
+      <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
+      <a-entity mixin="ecran-eleve" position="0 0.9 -0.12"></a-entity>
+      <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
+      <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
+    </a-entity>
+    <a-entity class="groupe-eleve" position="12 0 3.8">
+      <a-entity mixin="bureau-eleve"></a-entity>
+      <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
+      <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
+      <a-entity mixin="ecran-eleve" position="0 0.9 -0.12"></a-entity>
+      <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
+      <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
+    </a-entity>
+    <a-entity class="groupe-eleve" position="12 0 1.25">
+      <a-entity mixin="bureau-eleve"></a-entity>
+      <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
+      <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
+      <a-entity mixin="ecran-eleve" position="0 0.9 -0.12"></a-entity>
+      <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
+      <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
+    </a-entity>
+    <a-entity class="groupe-eleve" position="12 0 -1.3">
+      <a-entity mixin="bureau-eleve"></a-entity>
+      <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
+      <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
+      <a-entity mixin="ecran-eleve" position="0 0.9 -0.12"></a-entity>
+      <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
+      <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
+    </a-entity>
+    <a-entity class="groupe-eleve" position="12 0 -3.85">
+      <a-entity mixin="bureau-eleve"></a-entity>
+      <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
+      <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
+      <a-entity mixin="ecran-eleve" position="0 0.9 -0.12"></a-entity>
+      <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
+      <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
+    </a-entity>
+
     <!-- Éclairage Burton -->
-    <a-light type="ambient" color="#aeb7d8" intensity="0.65"></a-light>
-    <a-light type="directional" color="#fff1d2" intensity="1.1" position="-4 8 5"></a-light>
-    <a-light type="point" color="#b78cff" intensity="2.2" distance="11" decay="2" position="-5 3.5 -2"></a-light>
-    <a-light type="point" color="#72c2d2" intensity="1.5" distance="12" decay="2" position="5 3.5 -2"></a-light>
-    <a-light type="point" color="#ffb58a" intensity="2.5" distance="8" decay="2" position="0 3.7 -6.2"></a-light>
+    <a-light type="ambient" color="#b85b68" intensity="0.65"></a-light>
+    <a-light type="directional" color="#ffd0c7" intensity="1.1" position="-4 8 5"></a-light>
+    <a-light type="point" color="#e52d54" intensity="2.2" distance="11" decay="2" position="-5 3.5 -2"></a-light>
+    <a-light type="point" color="#c73556" intensity="1.5" distance="12" decay="2" position="5 3.5 -2"></a-light>
+    <a-light type="point" color="#ff6655" intensity="2.5" distance="8" decay="2" position="0 3.7 -6.2"></a-light>
     <a-entity id="ambiance-globale"
-      sound="src: #son-ambiance; autoplay: true; loop: true; positional: false; volume: 0.55"></a-entity>
+      sound="src: #son-ambiance; autoplay: true; loop: true; positional: false; volume: 0.4"></a-entity>
 
     <!-- Caméra de départ -->
     <a-entity id="rig" position="-2 0 -2.5">

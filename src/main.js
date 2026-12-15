@@ -2,48 +2,6 @@
 import AFRAME from "aframe";
 import "./style.css";
 
-AFRAME.registerComponent("couleur-modele", {
-  schema: {
-    color: { type: "color", default: "#ffffff" },
-    roughness: { type: "number", default: 0.8 },
-  },
-
-  init() {
-    this.appliquerCouleur = this.appliquerCouleur.bind(this);
-    this.el.addEventListener("model-loaded", this.appliquerCouleur);
-    this.appliquerCouleur();
-  },
-
-  update() {
-    this.appliquerCouleur();
-  },
-
-  remove() {
-    this.el.removeEventListener("model-loaded", this.appliquerCouleur);
-  },
-
-  appliquerCouleur() {
-    const modele = this.el.getObject3D("mesh");
-    if (!modele) return;
-
-    modele.traverse((objet) => {
-      if (!objet.isMesh) return;
-
-      const materiaux = Array.isArray(objet.material)
-        ? objet.material
-        : [objet.material];
-
-      materiaux.forEach((materiau) => {
-        if (!materiau?.color) return;
-        materiau.color.set(this.data.color);
-        if ("roughness" in materiau) materiau.roughness = this.data.roughness;
-        if ("metalness" in materiau) materiau.metalness = 0;
-        materiau.needsUpdate = true;
-      });
-    });
-  },
-});
-
 AFRAME.registerComponent("regard-transforme-salle", {
   init() {
     this.transformerSalle = this.transformerSalle.bind(this);
@@ -76,12 +34,13 @@ AFRAME.registerComponent("regard-transforme-salle", {
     const bureaux = document.querySelectorAll(".groupe-eleve");
     const centreX = 0;
     const centreZ = -5.85;
-    const rayons = [6.3, 8.7];
+    const bureauxParArc = 11;
+    const rayons = [5.8, 8, 10.2];
 
     bureaux.forEach((bureau, index) => {
-      const arc = Math.floor(index / 10);
-      const place = index % 10;
-      const angle = (-75 + place * (150 / 9)) * (Math.PI / 180);
+      const arc = Math.floor(index / bureauxParArc);
+      const place = index % bureauxParArc;
+      const angle = (-75 + place * (150 / (bureauxParArc - 1))) * (Math.PI / 180);
       const rayon = rayons[arc];
       const x = centreX + rayon * Math.sin(angle);
       const z = centreZ + rayon * Math.cos(angle);
