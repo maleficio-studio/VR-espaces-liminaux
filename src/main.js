@@ -47,14 +47,29 @@ AFRAME.registerComponent("couleur-modele", {
 AFRAME.registerComponent("regard-transforme-salle", {
   init() {
     this.transformerSalle = this.transformerSalle.bind(this);
+    this.demarrerReticule = this.demarrerReticule.bind(this);
+    this.reinitialiserReticule = this.reinitialiserReticule.bind(this);
     this.el.addEventListener("click", this.transformerSalle);
+    this.el.addEventListener("fusing", this.demarrerReticule);
+    this.el.addEventListener("mouseleave", this.reinitialiserReticule);
   },
 
   remove() {
     this.el.removeEventListener("click", this.transformerSalle);
+    this.el.removeEventListener("fusing", this.demarrerReticule);
+    this.el.removeEventListener("mouseleave", this.reinitialiserReticule);
+  },
+
+  demarrerReticule() {
+    document.querySelector("a-cursor")?.emit("sphere-fusing");
+  },
+
+  reinitialiserReticule() {
+    document.querySelector("a-cursor")?.emit("sphere-reset");
   },
 
   transformerSalle() {
+    this.reinitialiserReticule();
     if (this.dejaTransformee) return;
     this.dejaTransformee = true;
 

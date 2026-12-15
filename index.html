@@ -253,10 +253,13 @@
       sound="src: #son-ambiance; autoplay: true; loop: true; positional: false; volume: 0.55"></a-entity>
 
     <!-- Caméra de départ -->
-    <a-entity id="rig" position="0 0 -2.5">
+    <a-entity id="rig" position="-2 0 -2.5">
       <a-camera id="camera-principale" position="0 1.6 0" look-controls="enabled: true">
-        <a-cursor color="#f2d5a0" fuse="true" fuse-timeout="2000"
-          raycaster="objects: *:not(a-cursor); far: 20"></a-cursor>
+        <a-cursor color="#f2d5a0" fuse="true" fuse-timeout="2000" raycaster="objects: *:not(a-cursor); far: 20"
+          animation__fusing="property: scale; from: 0.5 0.5 0.5; to: 2 2 2; dur: 2000; easing: linear; startEvents: sphere-fusing; pauseEvents: sphere-reset"
+          animation__couleur="property: material.color; from: #f2d5a0; to: #f2754a; dur: 2000; easing: linear; startEvents: sphere-fusing; pauseEvents: sphere-reset"
+          animation__retour="property: scale; from: 2 2 2; to: 0.5 0.5 0.5; dur: 1; startEvents: sphere-reset"
+          animation__couleur-retour="property: material.color; from: #f2754a; to: #f2d5a0; dur: 1; startEvents: sphere-reset"></a-cursor>
       </a-camera>
     </a-entity>
   </a-scene>
