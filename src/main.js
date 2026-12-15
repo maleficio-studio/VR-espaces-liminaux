@@ -43,3 +43,44 @@ AFRAME.registerComponent("couleur-modele", {
     });
   },
 });
+
+AFRAME.registerComponent("regard-transforme-salle", {
+  init() {
+    this.transformerSalle = this.transformerSalle.bind(this);
+    this.el.addEventListener("click", this.transformerSalle);
+  },
+
+  remove() {
+    this.el.removeEventListener("click", this.transformerSalle);
+  },
+
+  transformerSalle() {
+    if (this.dejaTransformee) return;
+    this.dejaTransformee = true;
+
+    const bureaux = document.querySelectorAll(".groupe-eleve");
+    const centreX = 0;
+    const centreZ = -5.85;
+    const rayons = [6.3, 8.7];
+
+    bureaux.forEach((bureau, index) => {
+      const arc = Math.floor(index / 10);
+      const place = index % 10;
+      const angle = (-75 + place * (150 / 9)) * (Math.PI / 180);
+      const rayon = rayons[arc];
+      const x = centreX + rayon * Math.sin(angle);
+      const z = centreZ + rayon * Math.cos(angle);
+      const positionActuelle = bureau.getAttribute("position");
+      const rotationActuelle = bureau.getAttribute("rotation") || { x: 0, y: 0, z: 0 };
+
+      bureau.setAttribute(
+        "animation",
+        `property: position; from: ${positionActuelle.x} ${positionActuelle.y} ${positionActuelle.z}; to: ${x} 0 ${z}; dur: 1800; easing: easeInOutSine`,
+      );
+      bureau.setAttribute(
+        "animation__orientation",
+        `property: rotation; from: ${rotationActuelle.x} ${rotationActuelle.y} ${rotationActuelle.z}; to: 0 ${angle * (180 / Math.PI)} 0; dur: 1800; easing: easeInOutSine`,
+      );
+    });
+  },
+});
