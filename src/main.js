@@ -84,3 +84,28 @@ AFRAME.registerComponent("regard-transforme-salle", {
     });
   },
 });
+
+window.addEventListener("DOMContentLoaded", () => {
+  const ecran = document.getElementById("ecran-entree");
+  const bouton = document.getElementById("btn-entrer");
+
+  bouton.addEventListener("click", () => {
+    ecran.style.opacity = "0";
+    setTimeout(() => ecran.remove(), 1000);
+
+    const scene = document.querySelector("a-scene");
+    if (
+      scene.audioListener &&
+      scene.audioListener.context.state === "suspended"
+    ) {
+      scene.audioListener.context.resume();
+    }
+
+    document.querySelectorAll("[sound]").forEach((el) => {
+      const composantSon = el.components.sound;
+      if (composantSon && composantSon.data.autoplay && !composantSon.isPlaying) {
+        composantSon.playSound();
+      }
+    });
+  });
+});
