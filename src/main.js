@@ -34,27 +34,40 @@ AFRAME.registerComponent("regard-transforme-salle", {
     const bureaux = document.querySelectorAll(".groupe-eleve");
     const centreX = 0;
     const centreZ = -5.85;
-    const bureauxParArc = 11;
+    const bureauxParArc = [8, 11, 14];
+    const debutsArcs = [0, bureauxParArc[0], bureauxParArc[0] + bureauxParArc[1]];
     const rayons = [5.8, 8, 10.2];
+    const sonsMeuble = Array.from(
+      { length: 8 },
+      (_, index) => `#son-meuble-${index + 1}`,
+    );
 
     bureaux.forEach((bureau, index) => {
-      const arc = Math.floor(index / bureauxParArc);
-      const place = index % bureauxParArc;
-      const angle = (-75 + place * (150 / (bureauxParArc - 1))) * (Math.PI / 180);
+      const arc = bureauxParArc.findIndex(
+        (nombre, arcIndex) => index < debutsArcs[arcIndex] + nombre,
+      );
+      const place = index - debutsArcs[arc];
+      const angle = (-90 + place * (180 / (bureauxParArc[arc] - 1))) * (Math.PI / 180);
       const rayon = rayons[arc];
       const x = centreX + rayon * Math.sin(angle);
       const z = centreZ + rayon * Math.cos(angle);
       const positionActuelle = bureau.getAttribute("position");
       const rotationActuelle = bureau.getAttribute("rotation") || { x: 0, y: 0, z: 0 };
 
+      const son = sonsMeuble[Math.floor(Math.random() * sonsMeuble.length)];
+      bureau.setAttribute(
+        "sound",
+        `src: ${son}; on: bureau-deplace; volume: 0.5; refDistance: 1.5; rolloffFactor: 1.5`,
+      );
       bureau.setAttribute(
         "animation",
-        `property: position; from: ${positionActuelle.x} ${positionActuelle.y} ${positionActuelle.z}; to: ${x} 0 ${z}; dur: 1800; easing: easeInOutSine`,
+        `property: position; from: ${positionActuelle.x} ${positionActuelle.y} ${positionActuelle.z}; to: ${x} 0 ${z}; dur: 1800; easing: easeInOutSine; startEvents: bureau-deplace`,
       );
       bureau.setAttribute(
         "animation__orientation",
-        `property: rotation; from: ${rotationActuelle.x} ${rotationActuelle.y} ${rotationActuelle.z}; to: 0 ${angle * (180 / Math.PI)} 0; dur: 1800; easing: easeInOutSine`,
+        `property: rotation; from: ${rotationActuelle.x} ${rotationActuelle.y} ${rotationActuelle.z}; to: 0 ${angle * (180 / Math.PI)} 0; dur: 1800; easing: easeInOutSine; startEvents: bureau-deplace`,
       );
+      bureau.emit("bureau-deplace");
     });
   },
 });
