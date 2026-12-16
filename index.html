@@ -37,7 +37,7 @@
       <a-asset-item id="boite" src="models/Boite_Stylo.glb"></a-asset-item>
       <a-asset-item id="ecran-prof" src="models/Écran_Prof.glb"></a-asset-item>
       <a-asset-item id="ecran-prof-allumer" src="models/Écran_Prof_Allumer.glb"></a-asset-item>
-      <a-asset-item id="ecran-prof-lumiere" src="models/Écran_Prof_Lumière.glb"></a-asset-item>
+      <a-asset-item id="ecran-prof-lumiere" src="models/Écran_Prof_Lumiere.glb"></a-asset-item>
       <a-asset-item id="ecran-etudiant" src="models/Écran_Étudiants.glb"></a-asset-item>
     </a-assets>
 
@@ -64,7 +64,8 @@
       sound="src: #son-ordinateur; autoplay: true; loop: true; volume: 0.22; refDistance: 1.5; rolloffFactor: 1.5"></a-entity>
     <a-entity gltf-model="#ecran-prof-allumer" position="0 1.2 -5.6" rotation="0 180 0" scale="1 1 1"
       sound="src: #son-ordinateur; autoplay: true; loop: true; volume: 0.22; refDistance: 1.5; rolloffFactor: 1.5"></a-entity>
-    <a-entity class="non-cible" gltf-model="#ecran-prof-lumiere" position="0 1.2 -5.6" rotation="0 180 0" scale="1 1 1"></a-entity>
+    <a-entity class="non-cible" gltf-model="#ecran-prof-lumiere" position="0 1.2 -5.6" rotation="0 180 0"
+      scale="1 1 1"></a-entity>
     <a-entity gltf-model="#ecran-prof" position="1 1.2 -5.7" rotation="0 200 0" scale="1 1 1"
       sound="src: #son-ordinateur; autoplay: true; loop: true; volume: 0.22; refDistance: 1.5; rolloffFactor: 1.5"></a-entity>
     <a-box id="objet-declencheur" position="0 2 -5.63" width="0.6" height="0.35" depth="0.01"
@@ -368,7 +369,8 @@
     <!-- Caméra de départ -->
     <a-entity id="rig" position="-2 0 -2.5">
       <a-camera id="camera-principale" position="0 1.6 0" look-controls="enabled: true">
-        <a-cursor color="#f2d5a0" fuse="true" fuse-timeout="2000" raycaster="objects: *:not(a-cursor):not(.non-cible); far: 20"
+        <a-cursor color="#f2d5a0" fuse="true" fuse-timeout="2000"
+          raycaster="objects: *:not(a-cursor):not(.non-cible); far: 20"
           animation__fusing="property: scale; from: 0.5 0.5 0.5; to: 2 2 2; dur: 2000; easing: linear; startEvents: sphere-fusing; pauseEvents: sphere-reset"
           animation__couleur="property: material.color; from: #f2d5a0; to: #f2754a; dur: 2000; easing: linear; startEvents: sphere-fusing; pauseEvents: sphere-reset"
           animation__retour="property: scale; from: 2 2 2; to: 0.5 0.5 0.5; dur: 1; startEvents: sphere-reset"
