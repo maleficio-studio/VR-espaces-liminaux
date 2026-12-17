@@ -2,6 +2,23 @@
 import AFRAME from "aframe";
 import "./style.css";
 
+AFRAME.registerComponent("preload-bureau-sounds", {
+  init() {
+    const sonsMeuble = Array.from(
+      { length: 8 },
+      (_, index) => `#son-meuble-${index + 1}`,
+    );
+
+    this.el.querySelectorAll(".groupe-eleve").forEach((bureau) => {
+      const son = sonsMeuble[Math.floor(Math.random() * sonsMeuble.length)];
+      bureau.setAttribute(
+        "sound",
+        `src: ${son}; on: bureau-deplace; volume: 0.5; refDistance: 1.5; rolloffFactor: 1.5`,
+      );
+    });
+  },
+});
+
 AFRAME.registerComponent("regard-transforme-salle", {
   init() {
     this.transformerSalle = this.transformerSalle.bind(this);
@@ -37,11 +54,6 @@ AFRAME.registerComponent("regard-transforme-salle", {
     const bureauxParArc = [8, 11, 14];
     const debutsArcs = [0, bureauxParArc[0], bureauxParArc[0] + bureauxParArc[1]];
     const rayons = [5.8, 8, 10.2];
-    const sonsMeuble = Array.from(
-      { length: 8 },
-      (_, index) => `#son-meuble-${index + 1}`,
-    );
-
     bureaux.forEach((bureau, index) => {
       const arc = bureauxParArc.findIndex(
         (nombre, arcIndex) => index < debutsArcs[arcIndex] + nombre,
@@ -54,11 +66,6 @@ AFRAME.registerComponent("regard-transforme-salle", {
       const positionActuelle = bureau.getAttribute("position");
       const rotationActuelle = bureau.getAttribute("rotation") || { x: 0, y: 0, z: 0 };
 
-      const son = sonsMeuble[Math.floor(Math.random() * sonsMeuble.length)];
-      bureau.setAttribute(
-        "sound",
-        `src: ${son}; on: bureau-deplace; volume: 0.5; refDistance: 1.5; rolloffFactor: 1.5`,
-      );
       bureau.setAttribute(
         "animation",
         `property: position; from: ${positionActuelle.x} ${positionActuelle.y} ${positionActuelle.z}; to: ${x} 0 ${z}; dur: 1800; easing: easeInOutSine; startEvents: bureau-deplace`,
