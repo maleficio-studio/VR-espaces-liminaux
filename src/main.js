@@ -2,23 +2,6 @@
 import AFRAME from "aframe";
 import "./style.css";
 
-AFRAME.registerComponent("preload-bureau-sounds", {
-  init() {
-    const sonsMeuble = Array.from(
-      { length: 8 },
-      (_, index) => `#son-meuble-${index + 1}`,
-    );
-
-    this.el.querySelectorAll(".groupe-eleve").forEach((bureau) => {
-      const son = sonsMeuble[Math.floor(Math.random() * sonsMeuble.length)];
-      bureau.setAttribute(
-        "sound",
-        `src: ${son}; on: bureau-deplace; volume: 0.5; refDistance: 1.5; rolloffFactor: 1.5`,
-      );
-    });
-  },
-});
-
 AFRAME.registerComponent("regard-transforme-salle", {
   init() {
     this.transformerSalle = this.transformerSalle.bind(this);

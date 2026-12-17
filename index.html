@@ -14,7 +14,7 @@
     <button id="btn-entrer">ENTRER DANS LE LIEU</button>
   </div>
 
-  <a-scene preload-bureau-sounds background="color: #3a0a10"
+  <a-scene background="color: #3a0a10"
     fog="type: exponential; color: #3a0a10; density: 0.2"
     renderer="colorManagement: true; physicallyCorrectLights: true; antialias: true">
     <a-assets timeout="10000">
@@ -78,6 +78,8 @@
 
     <!-- Rangées d'étudiants -->
     <a-mixin id="bureau-eleve" gltf-model="#bureau" scale="1 1 1"></a-mixin>
+    <a-mixin id="bureau-son"
+      sound="src: #son-meuble-1; on: bureau-deplace; volume: 0.5; refDistance: 1.5; rolloffFactor: 1.5"></a-mixin>
     <a-mixin id="chaise-eleve" gltf-model="#chaise" scale="1 1 1" rotation="0 0 0"></a-mixin>
     <a-mixin id="lampe-eleve" gltf-model="#lampe" scale="1 1 1" rotation="0 240 0"></a-mixin>
     <a-mixin id="ecran-eleve" gltf-model="#ecran-etudiant" scale="1 1 1"
@@ -86,7 +88,7 @@
     <a-mixin id="souris-eleve" gltf-model="#souris-model" scale="1 1 1"></a-mixin>
     <a-mixin id="clavier-eleve" gltf-model="#clavier-model" scale="1 1 1"></a-mixin>
 
-    <a-entity class="groupe-eleve" position="-8 0 3.8">
+    <a-entity class="groupe-eleve" mixin="bureau-son" position="-8 0 3.8">
       <a-entity mixin="bureau-eleve"></a-entity>
       <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
       <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18">
@@ -96,7 +98,7 @@
       <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
       <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
     </a-entity>
-    <a-entity class="groupe-eleve" position="-4 0 3.8">
+    <a-entity class="groupe-eleve" mixin="bureau-son" position="-4 0 3.8">
       <a-entity mixin="bureau-eleve"></a-entity>
       <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
       <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
@@ -104,7 +106,7 @@
       <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
       <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
     </a-entity>
-    <a-entity class="groupe-eleve" position="0 0 3.8">
+    <a-entity class="groupe-eleve" mixin="bureau-son" position="0 0 3.8">
       <a-entity mixin="bureau-eleve"></a-entity>
       <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
       <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
@@ -112,7 +114,7 @@
       <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
       <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
     </a-entity>
-    <a-entity class="groupe-eleve" position="4 0 3.8">
+    <a-entity class="groupe-eleve" mixin="bureau-son" position="4 0 3.8">
       <a-entity mixin="bureau-eleve"></a-entity>
       <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
       <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
@@ -120,48 +122,7 @@
       <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
       <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
     </a-entity>
-    <a-entity class="groupe-eleve" position="8 0 3.8">
-      <a-entity mixin="bureau-eleve"></a-entity>
-      <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
-      <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
-      <a-entity mixin="ecran-eleve" position="0 0.9 -0.12"></a-entity>
-      <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
-      <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
-    </a-entity>
-
-    <a-entity class="groupe-eleve" position="-8 0 1.25">
-      <a-entity mixin="bureau-eleve"></a-entity>
-      <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
-      <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
-      <a-entity mixin="ecran-eleve" position="0 0.9 -0.12"></a-entity>
-      <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
-      <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
-    </a-entity>
-    <a-entity class="groupe-eleve" position="-4 0 1.25">
-      <a-entity mixin="bureau-eleve"></a-entity>
-      <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
-      <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
-      <a-entity mixin="ecran-eleve" position="0 0.9 -0.12"></a-entity>
-      <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
-      <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
-    </a-entity>
-    <a-entity class="groupe-eleve" position="0 0 1.25">
-      <a-entity mixin="bureau-eleve"></a-entity>
-      <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
-      <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
-      <a-entity mixin="ecran-eleve" position="0 0.9 -0.12"></a-entity>
-      <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
-      <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
-    </a-entity>
-    <a-entity class="groupe-eleve" position="4 0 1.25">
-      <a-entity mixin="bureau-eleve"></a-entity>
-      <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
-      <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
-      <a-entity mixin="ecran-eleve" position="0 0.9 -0.12"></a-entity>
-      <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
-      <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
-    </a-entity>
-    <a-entity class="groupe-eleve" position="8 0 1.25">
+    <a-entity class="groupe-eleve" mixin="bureau-son" position="8 0 3.8">
       <a-entity mixin="bureau-eleve"></a-entity>
       <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
       <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
@@ -170,7 +131,7 @@
       <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
     </a-entity>
 
-    <a-entity class="groupe-eleve" position="-8 0 -1.3">
+    <a-entity class="groupe-eleve" mixin="bureau-son" position="-8 0 1.25">
       <a-entity mixin="bureau-eleve"></a-entity>
       <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
       <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
@@ -178,7 +139,7 @@
       <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
       <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
     </a-entity>
-    <a-entity class="groupe-eleve" position="-4 0 -1.3">
+    <a-entity class="groupe-eleve" mixin="bureau-son" position="-4 0 1.25">
       <a-entity mixin="bureau-eleve"></a-entity>
       <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
       <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
@@ -186,7 +147,7 @@
       <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
       <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
     </a-entity>
-    <a-entity class="groupe-eleve" position="0 0 -1.3">
+    <a-entity class="groupe-eleve" mixin="bureau-son" position="0 0 1.25">
       <a-entity mixin="bureau-eleve"></a-entity>
       <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
       <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
@@ -194,7 +155,7 @@
       <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
       <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
     </a-entity>
-    <a-entity class="groupe-eleve" position="4 0 -1.3">
+    <a-entity class="groupe-eleve" mixin="bureau-son" position="4 0 1.25">
       <a-entity mixin="bureau-eleve"></a-entity>
       <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
       <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
@@ -202,7 +163,7 @@
       <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
       <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
     </a-entity>
-    <a-entity class="groupe-eleve" position="8 0 -1.3">
+    <a-entity class="groupe-eleve" mixin="bureau-son" position="8 0 1.25">
       <a-entity mixin="bureau-eleve"></a-entity>
       <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
       <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
@@ -211,7 +172,7 @@
       <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
     </a-entity>
 
-    <a-entity class="groupe-eleve" position="-8 0 -3.85">
+    <a-entity class="groupe-eleve" mixin="bureau-son" position="-8 0 -1.3">
       <a-entity mixin="bureau-eleve"></a-entity>
       <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
       <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
@@ -219,7 +180,7 @@
       <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
       <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
     </a-entity>
-    <a-entity class="groupe-eleve" position="-4 0 -3.85">
+    <a-entity class="groupe-eleve" mixin="bureau-son" position="-4 0 -1.3">
       <a-entity mixin="bureau-eleve"></a-entity>
       <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
       <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
@@ -227,7 +188,7 @@
       <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
       <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
     </a-entity>
-    <a-entity class="groupe-eleve" position="0 0 -3.85">
+    <a-entity class="groupe-eleve" mixin="bureau-son" position="0 0 -1.3">
       <a-entity mixin="bureau-eleve"></a-entity>
       <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
       <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
@@ -235,7 +196,7 @@
       <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
       <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
     </a-entity>
-    <a-entity class="groupe-eleve" position="4 0 -3.85">
+    <a-entity class="groupe-eleve" mixin="bureau-son" position="4 0 -1.3">
       <a-entity mixin="bureau-eleve"></a-entity>
       <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
       <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
@@ -243,7 +204,48 @@
       <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
       <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
     </a-entity>
-    <a-entity class="groupe-eleve" position="8 0 -3.85">
+    <a-entity class="groupe-eleve" mixin="bureau-son" position="8 0 -1.3">
+      <a-entity mixin="bureau-eleve"></a-entity>
+      <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
+      <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
+      <a-entity mixin="ecran-eleve" position="0 0.9 -0.12"></a-entity>
+      <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
+      <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
+    </a-entity>
+
+    <a-entity class="groupe-eleve" mixin="bureau-son" position="-8 0 -3.85">
+      <a-entity mixin="bureau-eleve"></a-entity>
+      <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
+      <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
+      <a-entity mixin="ecran-eleve" position="0 0.9 -0.12"></a-entity>
+      <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
+      <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
+    </a-entity>
+    <a-entity class="groupe-eleve" mixin="bureau-son" position="-4 0 -3.85">
+      <a-entity mixin="bureau-eleve"></a-entity>
+      <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
+      <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
+      <a-entity mixin="ecran-eleve" position="0 0.9 -0.12"></a-entity>
+      <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
+      <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
+    </a-entity>
+    <a-entity class="groupe-eleve" mixin="bureau-son" position="0 0 -3.85">
+      <a-entity mixin="bureau-eleve"></a-entity>
+      <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
+      <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
+      <a-entity mixin="ecran-eleve" position="0 0.9 -0.12"></a-entity>
+      <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
+      <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
+    </a-entity>
+    <a-entity class="groupe-eleve" mixin="bureau-son" position="4 0 -3.85">
+      <a-entity mixin="bureau-eleve"></a-entity>
+      <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
+      <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
+      <a-entity mixin="ecran-eleve" position="0 0.9 -0.12"></a-entity>
+      <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
+      <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
+    </a-entity>
+    <a-entity class="groupe-eleve" mixin="bureau-son" position="8 0 -3.85">
       <a-entity mixin="bureau-eleve"></a-entity>
       <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
       <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
@@ -253,7 +255,7 @@
     </a-entity>
 
     <!-- Rangées supplémentaires au fond et sur les côtés -->
-    + <a-entity class="groupe-eleve" position="-8 0 6.1">
+    + <a-entity class="groupe-eleve" mixin="bureau-son" position="-8 0 6.1">
       <a-entity mixin="bureau-eleve"></a-entity>
       <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
       <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
@@ -261,7 +263,7 @@
       <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
       <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
     </a-entity>
-    <a-entity class="groupe-eleve" position="-4 0 6.1">
+    <a-entity class="groupe-eleve" mixin="bureau-son" position="-4 0 6.1">
       <a-entity mixin="bureau-eleve"></a-entity>
       <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
       <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
@@ -269,7 +271,7 @@
       <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
       <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
     </a-entity>
-    <a-entity class="groupe-eleve" position="0 0 6.1">
+    <a-entity class="groupe-eleve" mixin="bureau-son" position="0 0 6.1">
       <a-entity mixin="bureau-eleve"></a-entity>
       <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
       <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
@@ -277,7 +279,7 @@
       <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
       <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
     </a-entity>
-    <a-entity class="groupe-eleve" position="4 0 6.1">
+    <a-entity class="groupe-eleve" mixin="bureau-son" position="4 0 6.1">
       <a-entity mixin="bureau-eleve"></a-entity>
       <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
       <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
@@ -285,7 +287,7 @@
       <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
       <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
     </a-entity>
-    <a-entity class="groupe-eleve" position="8 0 6.1">
+    <a-entity class="groupe-eleve" mixin="bureau-son" position="8 0 6.1">
       <a-entity mixin="bureau-eleve"></a-entity>
       <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
       <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
@@ -293,7 +295,7 @@
       <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
       <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
     </a-entity>
-    <a-entity class="groupe-eleve" position="-12 0 3.8">
+    <a-entity class="groupe-eleve" mixin="bureau-son" position="-12 0 3.8">
       <a-entity mixin="bureau-eleve"></a-entity>
       <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
       <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
@@ -301,7 +303,7 @@
       <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
       <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
     </a-entity>
-    <a-entity class="groupe-eleve" position="-12 0 1.25">
+    <a-entity class="groupe-eleve" mixin="bureau-son" position="-12 0 1.25">
       <a-entity mixin="bureau-eleve"></a-entity>
       <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
       <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
@@ -309,7 +311,7 @@
       <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
       <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
     </a-entity>
-    <a-entity class="groupe-eleve" position="-12 0 -1.3">
+    <a-entity class="groupe-eleve" mixin="bureau-son" position="-12 0 -1.3">
       <a-entity mixin="bureau-eleve"></a-entity>
       <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
       <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
@@ -317,7 +319,7 @@
       <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
       <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
     </a-entity>
-    <a-entity class="groupe-eleve" position="-12 0 -3.85">
+    <a-entity class="groupe-eleve" mixin="bureau-son" position="-12 0 -3.85">
       <a-entity mixin="bureau-eleve"></a-entity>
       <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
       <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
@@ -325,7 +327,7 @@
       <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
       <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
     </a-entity>
-    <a-entity class="groupe-eleve" position="12 0 3.8">
+    <a-entity class="groupe-eleve" mixin="bureau-son" position="12 0 3.8">
       <a-entity mixin="bureau-eleve"></a-entity>
       <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
       <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
@@ -333,7 +335,7 @@
       <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
       <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
     </a-entity>
-    <a-entity class="groupe-eleve" position="12 0 1.25">
+    <a-entity class="groupe-eleve" mixin="bureau-son" position="12 0 1.25">
       <a-entity mixin="bureau-eleve"></a-entity>
       <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
       <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
@@ -341,7 +343,7 @@
       <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
       <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
     </a-entity>
-    <a-entity class="groupe-eleve" position="12 0 -1.3">
+    <a-entity class="groupe-eleve" mixin="bureau-son" position="12 0 -1.3">
       <a-entity mixin="bureau-eleve"></a-entity>
       <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
       <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
@@ -349,7 +351,7 @@
       <a-entity mixin="souris-eleve" position="0.42 0.90 0.239"></a-entity>
       <a-entity mixin="clavier-eleve" position="-0.08 0.93 0.24"></a-entity>
     </a-entity>
-    <a-entity class="groupe-eleve" position="12 0 -3.85">
+    <a-entity class="groupe-eleve" mixin="bureau-son" position="12 0 -3.85">
       <a-entity mixin="bureau-eleve"></a-entity>
       <a-entity mixin="chaise-eleve" position="0 0 0.75"></a-entity>
       <a-entity mixin="lampe-eleve" position="-0.7 0.90 -0.18"></a-entity>
